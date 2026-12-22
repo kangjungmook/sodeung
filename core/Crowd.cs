@@ -37,6 +37,9 @@ public sealed class Crowd
                 for (int z = (int)MathF.Floor(b.Z - b.D / 2 - .35f); z < b.Z + b.D / 2 + .35f; z++) _free[Cell(x, z)] = false;
     }
 
+    /// 브라우저는 스레드가 하나라서 차례로 돈다.
+    private static void Loop(int from, int to, Action<int> body) { if (OperatingSystem.IsBrowser()) for (int i = from; i < to; i++) body(i); else Parallel.For(from, to, body); }
+
     private int Cell(float x, float z) =>
         Math.Clamp((int)MathF.Floor(x) + Half, 0, Grid - 1) + Math.Clamp((int)MathF.Floor(z) + Half, 0, Grid - 1) * Grid;
 
@@ -91,7 +94,7 @@ public sealed class Crowd
             if (x < 1 || z < 1 || x > Grid - 2 || z > Grid - 2) continue;
             foreach (int d in step) { int j = i + d; if (_free[j] && _dist[j] < 0) { _dist[j] = _dist[i] + 1; _queue[tail++] = j; } }
         }
-        Parallel.For(0, Grid, z =>
+        Loop(0, Grid, z =>
         {
             for (int x = 0; x < Grid; x++)
             {
@@ -120,7 +123,7 @@ public sealed class Crowd
         Sort();
         float arrive = gatherHome ? MathF.Min(26, MathF.Sqrt(Count) * .33f) : 3;
         const int chunk = 512;
-        Parallel.For(0, (Count + chunk - 1) / chunk, c =>
+        Loop(0, (Count + chunk - 1) / chunk, c =>
         {
             int end = Math.Min(Count, (c + 1) * chunk);
             for (int k = c * chunk; k < end; k++) Steer(_order[k], arrive);

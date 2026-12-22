@@ -6,7 +6,7 @@
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Sodeung</RootNamespace>
-    <DefaultItemExcludes>$(DefaultItemExcludes);core/**;tests/**;build/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);core/**;tests/**;build/**;web/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="core/Sodeung.Core.csproj" />

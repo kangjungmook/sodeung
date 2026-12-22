@@ -14,6 +14,7 @@
 - `core/`: 규칙과 군중. Godot을 절대 참조하지 않는다. 숫자는 `Balance.cs`(밤, 동네)와 `Constellation.cs`(별 25개)에만 둔다.
 - `src/`: Godot 화면, 소리, 입력. 규칙을 계산하지 않고 `Game.Events`를 받아 연출한다.
 - `shaders/`: 그림 전부. 인스턴스 행렬 12칸을 데이터로 쓰므로 `CityView.cs`의 `Set`과 짝을 맞춘다.
+- `web/`: 웹판. `Bridge.cs`가 `core/`를 그대로 쓰므로 규칙은 고칠 필요가 없다. 새 화면 요소를 넣으면 `web/wwwroot/main.js`에도 넣는다.
 - `audio/`: `tools/make_music.py`가 만든 음악 줄기. 직접 고치지 않는다.
 - `translations/text.csv`: 화면 글자. 코드에 직접 쓰지 않는다. 한국어가 원문이고 열 개 언어를 모두 채운다. 고친 뒤 `tools/make_fonts.py`를 다시 실행해야 새 글자가 보인다.
 

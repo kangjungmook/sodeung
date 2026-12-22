@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>소등</title>
+<meta name="description" content="도시의 불을 전부 끄는 게임. 그런데 창문 하나가 안 꺼진다.">
+<meta name="theme-color" content="#15161b">
+<meta property="og:type" content="website"><meta property="og:title" content="소등"><meta property="og:description" content="도시의 불을 전부 끄는 게임. 그런데 창문 하나가 안 꺼진다."><meta property="og:image" content="og.jpg">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="밤 도시"></canvas>
+<div id="glow" hidden><span><i class="cone"></i></span></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="load"><b>소등</b><i><s></s></i></div>
+<div id="title" class="screen" hidden></div>
+<div id="play" hidden>
+  <div id="count"><b>0</b><span></span><i></i></div>
+  <div id="clock"><b>0</b><i><s></s></i><span></span></div>
+  <div id="tools"><button id="turn"></button><button id="pause"></button></div>
+  <div id="combo"></div>
+  <div id="hint"></div>
+  <div id="skills"></div>
+  <div id="shop"><header><span></span><b>0</b></header><div></div></div>
+</div>
+<div id="sky" class="screen" hidden></div>
+<div id="end" hidden></div>
+<div id="menu" class="screen" hidden></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

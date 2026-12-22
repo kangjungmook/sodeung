@@ -21,6 +21,15 @@
 | F3 | 프레임 수 보기 |
 | F4 (개발 빌드) | 사람 2만 명 채우기 |
 
+## 웹판
+규칙(`core/`)을 그대로 웹용으로 변환해서 폰 브라우저에서도 돈다. 화면은 `web/wwwroot/`에 있고 셰이더, 글, 음악은 스팀판 것을 쓴다.
+```
+dotnet workload install wasm-tools
+pip install fonttools brotli
+python tools/make_web.py build/sodeung-web
+```
+나온 폴더를 Cloudflare Pages에 올리면 된다. 스팀 주소는 `web/wwwroot/config.js`에 넣는다.
+
 ## 언어
 한국어(원문), 영어, 일본어, 중국어 간체·번체, 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어.
 한국어 말고는 AI가 옮긴 초안이라 출시 전에 원어민 검수가 필요하다.

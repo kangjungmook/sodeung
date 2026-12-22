@@ -6,3 +6,7 @@ build/
 .vs/
 .idea/
 *.user
+web/wwwroot/shaders.js
+web/wwwroot/texts.js
+web/wwwroot/fonts/
+web/wwwroot/audio/
