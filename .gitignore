@@ -1,0 +1,8 @@
+.godot/
+bin/
+obj/
+build/
+*.tmp
+.vs/
+.idea/
+*.user

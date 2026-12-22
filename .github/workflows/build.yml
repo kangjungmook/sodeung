@@ -1,0 +1,53 @@
+name: 검사와 윈도우 빌드
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GODOT: 4.8-stable
+  DOTNET_NOLOGO: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet test tests -c Release
+  windows:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - name: Godot 준비
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/$GODOT
+          curl -sSfL -o g.zip $base/Godot_v${GODOT}_mono_linux_x86_64.zip
+          curl -sSfL -o t.tpz $base/Godot_v${GODOT}_mono_export_templates.tpz
+          unzip -q g.zip -d "$RUNNER_TEMP/godot"
+          dir="$HOME/.local/share/godot/export_templates/${GODOT/-/.}.mono"
+          mkdir -p "$dir"
+          unzip -q -j t.tpz 'templates/windows_*x86_64*' 'templates/version.txt' -d "$dir"
+          rm g.zip t.tpz
+          echo "GODOT_BIN=$(find "$RUNNER_TEMP/godot" -name '*_linux.x86_64' -type f)" >> "$GITHUB_ENV"
+      - name: 윈도우용 만들기
+        run: |
+          set -o pipefail
+          mkdir -p build/windows
+          "$GODOT_BIN" --headless --path . --import
+          "$GODOT_BIN" --headless --path . --export-debug Windows build/windows/Sodeung.exe 2>&1 | tee export.log
+          test -s build/windows/Sodeung.exe
+          ! grep -E 'SCRIPT ERROR|Export failed|error CS' export.log
+          cp fonts/OFL-*.txt build/windows/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sodeung-windows
+          path: build/windows
+          retention-days: 14

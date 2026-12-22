@@ -1,0 +1,31 @@
+# 소등 (Lights Out)
+
+도시의 불을 쓸어 끄는 솔플 인크리멘털 게임. Godot 4.8 .NET, C#(.NET 10), 스팀 PC 출시가 목표.
+사용자에게는 한국어로 짧게 답한다. 모르면 모른다고 한다.
+
+## 바꾸지 않는 원칙
+- 색은 먹색, 종이색, 노란색 셋뿐이다. 노란색은 불빛과 "할 수 있음"에만 쓴다.
+- 핵심 동작은 "쓸기" 하나다. 새 기능은 이 동작을 더 짜릿하게 하거나 방해하는 것이어야 한다.
+- 사람이 많을수록 재밌다. 2만 명에서 60프레임을 지킨다.
+- Round and Round Inc.와 거리를 둔다. 회전문, 돌리기, 사람을 들여보내기는 쓰지 않는다.
+- 밤의 끝은 언제나 내 방 불빛 하나다.
+
+## 구조
+- `core/`: 규칙과 군중. Godot을 절대 참조하지 않는다. 숫자는 `Balance.cs`에만 둔다.
+- `src/`: Godot 화면, 소리, 입력. 규칙을 계산하지 않고 `Game.Events`를 받아 연출한다.
+- `shaders/`: 그림 전부. 인스턴스 행렬 12칸을 데이터로 쓰므로 `CityView.cs`의 `Set`과 짝을 맞춘다.
+- `translations/text.csv`: 화면 글자. 코드에 직접 쓰지 않는다. 한국어와 영어를 같이 채운다.
+
+## 스킬 (`.claude/skills/`)
+화면 `godot-ui-control`, 그림 `godot-shaders`·`game-visuals`, 손맛 `game-feel`, 소리 `audio-design`·`godot-audio`,
+저장 `save-systems`, 속도 `performance-optimization`, C# `godot-csharp`, 빌드 `godot-export`, 스팀 `steam-publish`
+
+## 끝났다고 말하기 전에
+```
+dotnet test tests -c Release
+dotnet build Sodeung.csproj
+godot --headless --path . --import
+godot --path . --fixed-fps 30 -- --autoplay=사진을_저장할_폴더
+```
+마지막 명령은 스스로 한 밤을 플레이하고 사진 7장을 남긴다. 사진을 직접 보고 판단한다.
+저장 형식을 바꾸면 `Settings.Version`을 올리고 예전 저장을 읽는 코드를 남긴다.

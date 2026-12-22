@@ -1,0 +1,36 @@
+keys,ko,en
+TITLE,소등,LIGHTS OUT
+INTRO,"오늘 밤 끌 불은 {0}개.
+이어서 쓸면 정전이 옆 건물로 번진다.","{0} lights to put out tonight.
+Keep sweeping and the blackout spreads next door."
+START,밤 근무 시작하기,Start the night shift
+CONTINUE,{0}번째 밤 이어서 하기,Continue night {0}
+RESTART,처음부터 다시 하기,Start over from night 1
+QUIT,게임 끝내기,Quit game
+REMAIN,남은 불빛,Lights left
+POWER,모은 전력,Power saved
+UP_BRUSH,넓은 손길,Wide sweep
+UP_REACH,과부하 범위,Overload range
+UP_DRONE,순찰 드론,Patrol drone
+COST,전력 {0},{0} power
+MAXED,모두 출동,All deployed
+SURGE,정전 ×{0},BLACKOUT ×{0}
+HINT_SWEEP,노란 창문을 쓸어 보세요,Sweep across the yellow windows
+HINT_KEEP,멈추지 말고 이어서 쓸면 과부하가 걸린다,Don't stop. Keep sweeping to overload the grid
+HINT_CROWD,사람들이 불 켜진 건물로 몰려간다,The crowd runs for whatever is still lit
+HINT_NIGHT,{0}번째 밤. 사람들이 불을 더 자주 켠다,Night {0}. People switch lights back on faster
+END_HOME,불빛이 하나 남았다. 하필 내 방이다.,One light left. Of all places it's my room.
+END_OFF,내 방 불도 끄기,Turn mine off too
+END_KEEP,그냥 켜 두기,Leave it on
+END_PHONE,"하나둘, 사람들이 손전등을 켠다.","One by one, people switch on their flashlights."
+END_STAY,도시 사람 모두가 그 창문 아래서 밤을 보냈다.,The whole city spent the night under that window.
+NEXT,다음 밤 근무하기,Work the next night
+PAUSED,잠시 멈춤,Paused
+RESUME,이어서 하기,Keep playing
+VOLUME,소리 크기,Volume
+FULLSCREEN,전체 화면으로 보기,Fullscreen
+CALM,화면 움직임 줄이기,Reduce motion
+LANGUAGE,Language: 한국어,언어: English
+SAVE_QUIT,저장하고 끝내기,Save and quit
+TURN,도시 돌려 보기,Turn the city
+PAUSE,잠시 멈추기,Pause

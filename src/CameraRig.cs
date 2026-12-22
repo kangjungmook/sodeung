@@ -1,0 +1,51 @@
+using Godot;
+using Sodeung.Core;
+
+namespace Sodeung;
+
+/// 아이소메트릭 카메라. 90도씩 돌고, 마지막 장면에서 내 방으로 다가간다.
+public partial class CameraRig : Camera3D
+{
+    private const float Pitch = .62f, Distance = 320, Quarter = Mathf.Pi / 2;
+    private Vector3 _look = new(0, 4, 0);
+    private float _yaw = Mathf.Pi / 4, _yawTo = Mathf.Pi / 4, _span = 43, _zoom = 1, _shake, _t, _dark, _pool = 90;
+    private bool _first = true;
+
+    public CameraRig() { Projection = ProjectionType.Orthogonal; Near = 1; Far = 900; Current = true; }
+
+    public void Turn(int dir) => _yawTo += dir * Quarter;
+    public void Zoom(float f) => _zoom = Mathf.Clamp(_zoom * f, .4f, 1.3f);
+    public void Shake(float s) => _shake = Mathf.Min(1, _shake + s);
+
+    public void Step(Game g, float dt)
+    {
+        _t += dt;
+        var c = g.City; var size = GetViewport().GetVisibleRect().Size; float aspect = size.X / size.Y, wide = Mathf.Clamp(1.55f / aspect, 1, 1.75f);
+        bool end = g.Mode is Mode.Home or Mode.LightsOut or Mode.KeepOn;
+        Vector3 to; float span;
+        if (end)
+        {
+            to = new Vector3(c.HomeX + 2, 0, c.HomeZ + 17); span = 33 * wide;
+            _yawTo = Mathf.Pi / 4 + Mathf.Round((_yaw - Mathf.Pi / 4) / Mathf.Tau) * Mathf.Tau;
+        }
+        else if (g.Mode == Mode.Title) { to = new Vector3(-14, 4, 10); span = 43 * wide; }
+        else { to = new Vector3(0, 3, 0); span = 63 * wide * _zoom; }
+        float k = _first ? 1 : 1 - Mathf.Exp(-(end ? 1.5f : 4.5f) * dt); _first = false;
+        _look = _look.Lerp(to, k); _span = Mathf.Lerp(_span, span, k); _yaw = Mathf.Lerp(_yaw, _yawTo, 1 - Mathf.Exp(-7 * dt));
+        _shake = Mathf.Max(0, _shake - dt * 1.6f);
+
+        var back = new Vector3(Mathf.Sin(_yaw) * Mathf.Cos(Pitch), Mathf.Sin(Pitch), Mathf.Cos(_yaw) * Mathf.Cos(Pitch));
+        LookAtFromPosition(_look + back * Distance, _look);
+        float s = Settings.Calm ? 0 : _shake * _shake * 1.5f;
+        HOffset = s * Mathf.Sin(_t * 61); VOffset = s * Mathf.Sin(_t * 73);
+        Size = _span * 2;
+
+        bool dark = end; float pool = g.Mode == Mode.LightsOut ? 0 : g.Mode == Mode.KeepOn ? 34 : 25;
+        if (!dark) { _pool = 90; _dark = 0; }
+        else { _dark = Mathf.Lerp(_dark, 1, 1 - Mathf.Exp(-3 * dt)); _pool = Mathf.Lerp(_pool, pool, 1 - Mathf.Exp(-2.4f * dt)); }
+        RenderingServer.GlobalShaderParameterSet("g_dark", _dark);
+        RenderingServer.GlobalShaderParameterSet("g_pool", new Vector3(c.HomeX, c.HomeZ + 15, pool == 0 && _pool < .4f ? -2 : _pool));
+        RenderingServer.GlobalShaderParameterSet("g_right", new Vector3(Mathf.Cos(_yaw), 0, -Mathf.Sin(_yaw)));
+        RenderingServer.GlobalShaderParameterSet("g_up", 1 / Mathf.Cos(Pitch));
+    }
+}
