@@ -313,11 +313,16 @@ public partial class Hud : CanvasLayer
         _end.Modulate = Colors.Transparent; CreateTween().TweenProperty(_end, "modulate:a", 1, .3);
     }
 
+    /// 촬영용: 말풍선과 효과만 남기고 화면 글자를 숨긴다.
+    public void Clean() { _clean = true; foreach (var c in new[] { _play, _title, _end, _dawn }) c.Scale = Vector2.Zero; }
+    private bool _clean;
+
     public void Pop(Vector2 at, string text, bool big)
     {
         if (!big && _pops.GetChildCount() > 7) return;   // 숫자가 도시를 덮지 않게 한다
         var p = new Burst(text, big); _pops.AddChild(p); var view = _root.Size; var h = p.Half * 1.35f;
-        p.Position = new Vector2(Mathf.Clamp(at.X, h.X + (at.Y < 480 ? 520 : 20), view.X - h.X - (big ? 440 : 420)), Mathf.Clamp(at.Y, h.Y + 170, view.Y - h.Y - 200));
+        if (_clean) p.Position = new Vector2(Mathf.Clamp(at.X, h.X + 20, view.X - h.X - 20), Mathf.Clamp(at.Y, h.Y + 800, view.Y - h.Y - 330));
+        else p.Position = new Vector2(Mathf.Clamp(at.X, h.X + (at.Y < 480 ? 520 : 20), view.X - h.X - (big ? 440 : 420)), Mathf.Clamp(at.Y, h.Y + 170, view.Y - h.Y - 200));
         if (big && !Settings.Calm) p.RotationDegrees = -5;
         var t = CreateTween().SetParallel();
         if (!Settings.Calm) { p.Scale = Vector2.One * .5f; t.TweenProperty(p, "scale", Vector2.One, .24).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out); }

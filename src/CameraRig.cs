@@ -17,6 +17,8 @@ public partial class CameraRig : Camera3D
     public Vector2 Lean;
     private Vector2 _pan;
     public void Turn(int dir) => _yawTo += dir * Quarter;
+    /// 촬영용 고정 시점
+    public (Vector3 Look, float Span)? Shot;
     public void Zoom(float f) => _zoom = Mathf.Clamp(_zoom * f, .35f, 1.35f);
     public void Shake(float s) => _shake = Mathf.Min(1, _shake + s);
 
@@ -40,7 +42,8 @@ public partial class CameraRig : Camera3D
             Vector3 right = new(Mathf.Cos(_yaw), 0, -Mathf.Sin(_yaw)), near = new(Mathf.Sin(_yaw), 0, Mathf.Cos(_yaw));
             to = new Vector3(0, 3, 0) + right * (7 * _zoom * grow * aspect / 1.78f + _pan.X) + near * _pan.Y; span = 63 * wide * _zoom * grow;
         }
-        float k = _first ? 1 : 1 - Mathf.Exp(-(end ? 1.5f : 4.5f) * dt); _first = false;
+        if (Shot is { } shot) (to, span) = shot;
+        float k = _first || Shot != null ? 1 : 1 - Mathf.Exp(-(end ? 1.5f : 4.5f) * dt); _first = false;
         _look = _look.Lerp(to, k); _span = Mathf.Lerp(_span, span, k); _yaw = Mathf.Lerp(_yaw, _yawTo, 1 - Mathf.Exp(-7 * dt));
         _shake = Mathf.Max(0, _shake - dt * 1.6f);
 

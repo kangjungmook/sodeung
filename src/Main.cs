@@ -26,6 +26,8 @@ public partial class Main : Node3D
         Settings.Load();
         GetTree().AutoAcceptQuit = false;
         var demo = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--autoplay="));
+        var film = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--trailer="));
+        if (film != null) { int n = film[^1] - '0'; GetWindow().ContentScaleSize = new Vector2I(1080, 1920); Settings.Locale = "ko"; Fonts.Use("ko"); TranslationServer.SetLocale("ko"); Build(Trailer.For(n)); AddChild(new Trailer(this, n, OS.GetCmdlineUserArgs().Contains("--still"))); return; }
         var p = Carry ?? (demo == null ? Settings.LoadProgress() : null); bool go = StartNow; Carry = null; StartNow = false;
         Build(p); if (go) Begin();
         if (demo != null) AddChild(new Autoplay(this, demo["--autoplay=".Length..]));

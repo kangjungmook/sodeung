@@ -397,11 +397,14 @@ public sealed class Game
         return n;
     }
 
-    private void Finale()
+    /// 촬영용: 곧 일어날 대정전을 정한 박자에 일으킨다.
+    public void ForceFinale() { if (Mode == Mode.Play) Finale(130, City.Buildings[City.HomeBuilding]); }
+
+    private void Finale(float speed = 60, Building? from = null)
     {
-        var c = City.Buildings[0]; int n = 0;
-        foreach (var o in City.Buildings) if (o.Lit > c.Lit) c = o;
-        foreach (var o in City.Buildings) { o.Generator = false; o.ReviveAt = 0; n += Trip(o, .15f + Dist(o.X - c.X, o.Z - c.Z) / 60); }
+        var c = from ?? City.Buildings[0]; int n = 0;
+        if (from == null) foreach (var o in City.Buildings) if (o.Lit > c.Lit) c = o;
+        foreach (var o in City.Buildings) { o.Generator = false; o.ReviveAt = 0; n += Trip(o, .15f + Dist(o.X - c.X, o.Z - c.Z) / speed); }
         Pay(n); Settle(true);
         Events.Add(new(EventKind.Boom, Amount: 999)); SetMode(Mode.Blackout);
     }
