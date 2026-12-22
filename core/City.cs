@@ -3,7 +3,7 @@ namespace Sodeung.Core;
 public enum Part { Wall, Roof, GreenRoof, Walk, Ledge, Unit, Sign }
 public struct Box { public float X, Y, Z, W, H, D; public int Building; public Part Part; public float Seed; }
 public struct Tank { public float X, Y, Z, Radius, Height; public int Building; }
-public struct Flat { public float X, Z, W, D; }
+public struct Flat { public float X, Z, W, D; public bool Raised; }
 public struct Tree { public float X, Z, Size, Seed; }
 
 public struct Window
@@ -22,16 +22,17 @@ public sealed class Building
     public readonly List<int> Doors = [];
     public readonly List<int> Boxes = [];
     public int Lit, StartLit, Waiting, Tone;
-    public bool Tripped;
+    public bool Tripped, Generator;
+    public float Roll, ReviveAt;   // Roll: 비상발전기를 가질지 정하는 값
     public float EmitAt;
 }
 
 /// 도시 모양. 화면과 무관한 순수 데이터다.
 public sealed class City
 {
-    public const int N = 5;
     public const float Pitch = 39, Block = 26, Curb = .3f;
-    public const int Half = 106;
+    public readonly int N, Half;
+    private readonly int _c;   // 가운데 블록 번호
 
     public readonly List<Box> Boxes = [];
     public readonly List<Tank> Tanks = [];
@@ -46,17 +47,24 @@ public sealed class City
     private readonly Rng _r, _look;   // _look: 색처럼 모양에 영향을 주지 않는 난수
     private enum Kind { Low, Apartment, Office }
 
-    public City(int seed = 77123)
+    /// size: 한 변의 블록 수. 홀수여야 한다.
+    public City(int size = 7, int seed = 77123)
     {
+        N = size | 1; _c = N / 2; Half = (int)(N * Pitch / 2 + 8.5f);
         _r = new Rng(seed); _look = new Rng(seed + 1);
         for (int gx = 0; gx < N; gx++)
             for (int gz = 0; gz < N; gz++) FillBlock(gx, gz);
         Roads();
         Windows = [.. WindowList];
-        for (int i = 0; i < Windows.Length; i++) if (Windows[i].On && i != Home) TotalLit++;
+        foreach (var b in Buildings) b.Roll = _look.Next();
+        for (int i = 0; i < Windows.Length; i++)
+        {
+            if (!Windows[i].On || i == Home) continue;
+            TotalLit++;
+        }
     }
 
-    private static float At(int i) => (i - (N - 1) / 2f) * Pitch;
+    private float At(int i) => (i - (N - 1) / 2f) * Pitch;
     private void AddBox(float x, float y, float z, float w, float h, float d, int b, Part part = Part.Unit)
     {
         if (b >= 0) Buildings[b].Boxes.Add(Boxes.Count);
@@ -65,14 +73,18 @@ public sealed class City
 
     private void FillBlock(int gx, int gz)
     {
-        float cx = At(gx), cz = At(gz), mid = MathF.Sqrt((gx - 2) * (gx - 2) + (gz - 2) * (gz - 2));
+        float cx = At(gx), cz = At(gz), mid = MathF.Sqrt((gx - _c) * (gx - _c) + (gz - _c) * (gz - _c));
+        int x = gx - _c, z = gz - _c;
         AddBox(cx, Curb / 2, cz, Block + 3, Curb, Block + 3, -1, Part.Walk);
-        if (gx == 2 && gz == 3) HomeBlock(cx, cz);
-        else if (gx == 2 && gz == 4)
+        if (x == 0 && z == 1) HomeBlock(cx, cz);
+        else if (x == -2 && z == -2) Tower(cx, cz);
+        else if (N >= 7 && x == 3 && z == -1 || x == -4 && z == 2) School(cx, cz);
+        else if (N >= 7 && x == -2 && z == 1 || x == 4 && z == 3 || x == 1 && z == -4) Market(cx, cz);
+        else if (x == 0 && z == 2)
             for (int i = 0; i < 10; i++) AddTree(cx + (i % 2 == 0 ? -1 : 1) * 11.4f, cz - 9 + (i >> 1) * 4.6f, 2.7f, 3.6f);
-        else if (gx == 1 && gz == 1)
+        else if (x == -1 && z == -1 || x == 5 && z == -3 || x == -5 && z == 4)
             for (int i = 0; i < 30; i++) AddTree(cx + _r.Range(-12, 12), cz + _r.Range(-12, 12), 2.6f, 4.6f);
-        else Buildup(cx, cz, mid, gx == 3 && gz == 4);
+        else Buildup(cx, cz, mid, x == 1 && z == 2 || z == 3 && x is >= -1 and <= 2);
 
         foreach (int s in (int[])[-1, 1])
             foreach (float o in (float[])[-.7f, 0, .7f])
@@ -90,6 +102,42 @@ public sealed class City
         WindowList.Add(new Window { X = cx, Y = b.Top + 2.3f, Z = cz - 5.2f, Nz = 1, W = 2.2f, H = 1.8f, Building = -1, On = true, Start = true, Seed = .5f });
         (HomeX, HomeY, HomeZ) = (cx, b.Top + 2, cz - 7.4f);
         for (int i = 0; i < 8; i++) AddTree(cx + (i % 2 == 0 ? -1 : 1) * 11.4f, cz - 1 + (i >> 1) * 4.2f, 2.7f, 3.6f);
+    }
+
+    /// 산 위의 전망 타워
+    private void Tower(float cx, float cz)
+    {
+        AddBox(cx, 1.6f, cz, 22, 2.6f, 22, -1, Part.Walk); AddBox(cx, 4f, cz, 16, 2.4f, 16, -1, Part.Walk);
+        var b = Add(cx, cz, 10, 10, 11, Kind.Office);
+        AddBox(cx, b.Top + 16, cz, 3.4f, 32, 3.4f, b.Id, Part.Wall);
+        float y = b.Top + 32;
+        AddBox(cx, y + 3, cz, 9, 6, 9, b.Id, Part.Wall); AddBox(cx, y + 6.4f, cz, 10.4f, .8f, 10.4f, b.Id, Part.Roof); AddBox(cx, y - .4f, cz, 10.4f, .8f, 10.4f, b.Id, Part.Roof);
+        AddBox(cx, y + 9, cz, 4, 4.6f, 4, b.Id); AddBox(cx, y + 17, cz, .7f, 12, .7f, b.Id); AddBox(cx, y + 15, cz, 2.6f, .4f, .4f, b.Id); AddBox(cx, y + 18, cz, 1.8f, .4f, .4f, b.Id);
+        foreach (var (nx, nz) in ((int, int)[])[(0, 1), (0, -1), (1, 0), (-1, 0)])
+            for (int i = 0; i < 4; i++)
+                for (int f = 0; f < 2; f++)
+                {
+                    float o = (i - 1.5f) * 2.1f;
+                    b.Windows.Add(WindowList.Count); b.Lit++; b.StartLit++;
+                    WindowList.Add(new Window { X = cx + (nx != 0 ? nx * 4.5f : o), Z = cz + (nz != 0 ? nz * 4.5f : o), Y = y + 1.7f + f * 2.5f, Nx = nx, Nz = nz, W = 1.7f, H = 1.9f, Seed = _r.Next(), Building = b.Id, On = true, Start = true });
+                }
+        for (int i = 0; i < 14; i++) { float a = i / 14f * MathF.Tau; AddTree(cx + MathF.Cos(a) * 13, cz + MathF.Sin(a) * 13, 2.4f, 3.8f); }
+    }
+
+    /// 긴 교사와 운동장
+    private void School(float cx, float cz)
+    {
+        Add(cx, cz - 9, 24, 6.5f, 12.5f, Kind.Apartment);
+        AddBox(cx, 15.8f, cz - 9, 3.4f, 5, 3.4f, Buildings[^1].Id, Part.Wall);
+        for (int i = 0; i < 40; i++) { float a = i / 40f * MathF.Tau; Flats.Add(new Flat { X = cx + MathF.Cos(a) * 10, Z = cz + 5 + MathF.Sin(a) * 6, W = .5f, D = .5f, Raised = true }); }
+        for (int i = 0; i < 6; i++) AddTree(cx - 11.5f + i * 4.6f, cz + 12.4f, 2.4f, 3.2f);
+    }
+
+    /// 다닥다닥 붙은 시장
+    private void Market(float cx, float cz)
+    {
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 4; j++) Add(cx + (i - 1.5f) * 6.6f, cz + (j - 1.5f) * 6.6f, _r.Range(4.6f, 5.3f), _r.Range(4.6f, 5.3f), _r.Range(4.2f, 9.5f), Kind.Low);
     }
 
     private void Buildup(float cx, float cz, float mid, bool low)

@@ -12,7 +12,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 root, src = Path(__file__).parent.parent, Path(sys.argv[1])
 rows = list(csv.reader(open(root / "translations/text.csv", encoding="utf-8")))
 names = "".join(rows[[r[0] for r in rows].index("LANG_NAME")][1:])
-basic = "".join(map(chr, range(0x20, 0x17F))) + "".join(map(chr, range(0x400, 0x460))) + "’…·×–"
+basic = "".join(map(chr, range(0x20, 0x17F))) + "".join(map(chr, range(0x400, 0x460))) + "’…·×–★→—"
 fonts = {"NotoSans": [], "NotoSansJP": ["ja"], "NotoSansSC": ["zh_CN"], "NotoSansTC": ["zh_TW"]}
 for font, locales in fonts.items():
     text = names + (basic if not locales else "".join(chr(c) for c in range(0x20, 0x7F)))

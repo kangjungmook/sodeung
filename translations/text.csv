@@ -1,38 +1,17 @@
 keys,ko,en,ja,zh_CN,zh_TW,es,fr,de,pt_BR,ru
 TITLE,소등,LIGHTS OUT,消灯,熄灯,熄燈,APAGÓN,EXTINCTION,LICHT AUS,APAGÃO,ОТБОЙ
 LANG_NAME,한국어,English,日本語,简体中文,繁體中文,Español,Français,Deutsch,Português (Brasil),Русский
-INTRO,"오늘 밤 끌 불은 {0}개.
-이어서 쓸면 정전이 옆 건물로 번진다.","{0} lights to put out tonight.
-Keep sweeping and the blackout spreads next door.","今夜消す明かりは{0}個。
-続けてなでると停電が隣の建物に広がる。","今晚要熄灭{0}盏灯。
-连续划过，停电就会蔓延到隔壁。","今晚要熄滅{0}盞燈。
-連續劃過，停電就會蔓延到隔壁。","{0} luces que apagar esta noche.
-Sigue barriendo y el apagón saltará al edificio de al lado.","{0} lumières à éteindre cette nuit.
-Continuez à balayer et la panne gagne l’immeuble voisin.","Heute Nacht gehen {0} Lichter aus.
-Wisch weiter und der Stromausfall springt aufs Nachbarhaus über.","{0} luzes para apagar esta noite.
-Continue varrendo e o apagão passa para o prédio ao lado.","Погасить этой ночью: {0}.
-Ведите без остановки, и темнота перекинется на соседний дом."
 START,밤 근무 시작하기,Start the night shift,夜勤を始める,开始夜班,開始夜班,Empezar el turno de noche,Commencer la nuit,Nachtschicht beginnen,Começar o turno da noite,Начать ночную смену
-CONTINUE,{0}번째 밤 이어서 하기,Continue night {0},{0}日目の夜を続ける,继续第{0}夜,繼續第{0}夜,Seguir en la noche {0},Reprendre la nuit {0},Nacht {0} fortsetzen,Continuar a noite {0},Продолжить ночь {0}
-RESTART,처음부터 다시 하기,Start over from night 1,最初からやり直す,从第一夜重新开始,從第一夜重新開始,Volver a la noche 1,Recommencer à la nuit 1,Bei Nacht 1 neu beginnen,Recomeçar da noite 1,Начать с первой ночи
 QUIT,게임 끝내기,Quit game,ゲームを終了する,退出游戏,離開遊戲,Salir del juego,Quitter le jeu,Spiel beenden,Sair do jogo,Выйти из игры
-REMAIN,남은 불빛,lights left,残りの明かり,剩余灯光,剩餘燈光,luces encendidas,lumières restantes,Lichter an,luzes acesas,огней осталось
-POWER,모은 전력,Power saved,ためた電力,节省的电力,省下的電力,Energía ahorrada,Énergie économisée,Gesparter Strom,Energia poupada,Сбережённая энергия
-UP_BRUSH,넓은 손길,Wide sweep,広い手つき,大范围划动,大範圍劃動,Barrido amplio,Geste large,Breiter Wisch,Varrida larga,Широкий взмах
-UP_REACH,과부하 범위,Overload range,過負荷の範囲,过载范围,過載範圍,Alcance de sobrecarga,Portée de surcharge,Überlastradius,Alcance da sobrecarga,Радиус перегрузки
-UP_DRONE,순찰 드론,Patrol drone,巡回ドローン,巡逻无人机,巡邏無人機,Dron patrulla,Drone de patrouille,Patrouillendrohne,Drone de patrulha,Дрон-патруль
-MAXED,모두 출동,All deployed,全機出動,全部出动,全部出動,Todos desplegados,Tous déployés,Alle im Einsatz,Todos em ação,Все в деле
 SURGE,정전 {0},BLACKOUT {0},停電 {0},停电 {0},停電 {0},APAGÓN {0},PANNE {0},STROMAUSFALL {0},APAGÃO {0},ТЕМНОТА {0}
 HINT_SWEEP,노란 창문을 쓸어 보세요,Sweep across the yellow windows,黄色い窓をなでてみよう,划过黄色的窗户,劃過黃色的窗戶,Pasa el ratón por las ventanas amarillas,Balayez les fenêtres jaunes,Wisch über die gelben Fenster,Passe o mouse pelas janelas amarelas,Проведите мышью по жёлтым окнам
 HINT_KEEP,멈추지 말고 이어서 쓸면 과부하가 걸린다,Don't stop. Keep sweeping to overload the grid,止まらずになで続けると過負荷になる,别停，连续划过就会过载,別停，連續劃過就會過載,No pares: sigue barriendo para sobrecargar la red,Ne vous arrêtez pas : balayez pour surcharger le réseau,"Nicht aufhören: Wisch weiter, bis das Netz überlastet",Não pare: continue varrendo para sobrecarregar a rede,"Не останавливайтесь: ведите дальше, и сеть перегрузится"
 HINT_CROWD,사람들이 불 켜진 건물로 몰려간다,The crowd runs for whatever is still lit,人々が明かりの残る建物へ押し寄せる,人们涌向还亮着灯的大楼,人們湧向還亮著燈的大樓,La gente corre hacia lo que sigue encendido,La foule court vers ce qui reste allumé,"Alle rennen dorthin, wo noch Licht brennt",A multidão corre para onde ainda há luz,"Толпа бежит туда, где ещё горит свет"
-HINT_NIGHT,{0}번째 밤. 사람들이 불을 더 자주 켠다,Night {0}. People switch lights back on faster,{0}日目の夜。人々が明かりをつけ直すのが早くなる,第{0}夜。人们开灯更勤了,第{0}夜。人們開燈更勤了,Noche {0}. La gente vuelve a encender más rápido,Nuit {0}. Les gens rallument plus vite,Nacht {0}. Die Leute schalten schneller wieder ein,Noite {0}. As pessoas reacendem mais rápido,Ночь {0}. Люди включают свет чаще
 END_HOME,불빛이 하나 남았다. 하필 내 방이다.,"One light left. Of all places, it's my room.",明かりが一つ残った。よりによって自分の部屋だ。,只剩一盏灯。偏偏是我的房间。,只剩一盞燈。偏偏是我的房間。,Queda una luz. Justo la de mi cuarto.,Il reste une lumière. Et c’est ma chambre.,Ein Licht ist noch an. Ausgerechnet in meinem Zimmer.,Sobrou uma luz. Logo a do meu quarto.,"Остался один огонёк. И надо же, в моей комнате."
 END_OFF,내 방 불도 끄기,Turn mine off too,自分の部屋も消す,把我的也关掉,把我的也關掉,Apagar también la mía,Éteindre la mienne aussi,Meins auch ausmachen,Apagar a minha também,Погасить и свой
 END_KEEP,그냥 켜 두기,Leave it on,つけたままにする,就让它亮着,就讓它亮著,Dejarla encendida,La laisser allumée,Anlassen,Deixar acesa,Оставить гореть
 END_PHONE,"하나둘, 사람들이 손전등을 켠다.","One by one, people switch on their flashlights.",一人、また一人と、懐中電灯をつけ始める。,人们一个接一个打开了手电筒。,人們一個接一個打開了手電筒。,"Uno a uno, encienden sus linternas.","Un à un, les gens allument leur lampe de poche.",Nach und nach gehen die Taschenlampen an.,"Um a um, as pessoas ligam suas lanternas.",Один за другим люди включают фонарики.
 END_STAY,도시 사람 모두가 그 창문 아래서 밤을 보냈다.,The whole city spent the night under that window.,街じゅうの人が、その窓の下で夜を明かした。,全城的人都在那扇窗下过了一夜。,全城的人都在那扇窗下過了一夜。,Toda la ciudad pasó la noche bajo esa ventana.,Toute la ville a passé la nuit sous cette fenêtre.,Die ganze Stadt verbrachte die Nacht unter diesem Fenster.,A cidade inteira passou a noite sob aquela janela.,Весь город провёл ночь под этим окном.
-NEXT,다음 밤 근무하기,Work the next night,次の夜も働く,继续下一夜,繼續下一夜,Trabajar la noche siguiente,Travailler la nuit suivante,Nächste Nacht arbeiten,Trabalhar na próxima noite,Выйти в следующую ночь
 PAUSED,잠시 멈춤,PAUSED,一時停止,暂停,暫停,EN PAUSA,EN PAUSE,PAUSE,PAUSADO,ПАУЗА
 RESUME,이어서 하기,Keep playing,続ける,继续游戏,繼續遊戲,Seguir jugando,Reprendre la partie,Weiterspielen,Continuar jogando,Играть дальше
 VOLUME,소리 크기,Volume,音量,音量,音量,Volumen,Volume,Lautstärke,Volume,Громкость
@@ -42,3 +21,84 @@ LANGUAGE,언어,Language,言語,语言,語言,Idioma,Langue,Sprache,Idioma,Яз�
 SAVE_QUIT,저장하고 끝내기,Save and quit,保存して終了する,保存并退出,儲存並離開,Guardar y salir,Enregistrer et quitter,Speichern und beenden,Salvar e sair,Сохранить и выйти
 TURN,도시 돌려 보기,Turn the city,街を回す,旋转城市,旋轉城市,Girar la ciudad,Tourner la ville,Stadt drehen,Girar a cidade,Повернуть город
 PAUSE,잠시 멈추기,Pause,一時停止する,暂停游戏,暫停遊戲,Pausar,Mettre en pause,Anhalten,Pausar,Приостановить
+OPEN_SKY,별자리 보기,Open the star map,星座を見る,查看星座,查看星座,Ver las estrellas,Voir les étoiles,Sternkarte öffnen,Ver as estrelas,Карта звёзд
+RESTART_SURE,한 번 더 누르면 모두 지워진다,Press again to erase everything,もう一度押すとすべて消えます,再按一次将全部清除,再按一次將全部清除,Pulsa otra vez para borrar todo,Appuyez encore pour tout effacer,Nochmal drücken löscht alles,Pressione de novo para apagar tudo,"Нажмите ещё раз, чтобы стереть всё"
+COMBO,콤보 {0},Combo {0},コンボ {0},连击 {0},連擊 {0},Combo {0},Combo {0},Kombo {0},Combo {0},Комбо {0}
+NIGHT_AT,{0}번째 밤 · {1},Night {0} · {1},{0}日目 · {1},第{0}夜 · {1},第{0}夜 · {1},Noche {0} · {1},Nuit {0} · {1},Nacht {0} · {1},Noite {0} · {1},Ночь {0} · {1}
+LOCKED,별자리에서 열린다,Unlock in the stars,星座で解放,在星座中解锁,在星座中解鎖,Se abre en las estrellas,À débloquer au ciel,Bei den Sternen,Libere nas estrelas,Откроется у звёзд
+UP_HAND,손 힘,Hand power,手の力,手的力量,手的力量,Fuerza de mano,Force de main,Handkraft,Força da mão,Сила руки
+UP_CHAIN,연쇄 정전,Chain blackout,連鎖停電,连锁停电,連鎖停電,Apagón en cadena,Panne en chaîne,Kettenausfall,Apagão em cadeia,Цепная темнота
+UP_GOLD,황금 창문,Golden windows,黄金の窓,黄金窗户,黃金窗戶,Ventanas doradas,Fenêtres dorées,Goldene Fenster,Janelas douradas,Золотые окна
+SK_LIGHTNING,벼락,LIGHTNING,落雷,落雷,落雷,RAYO,FOUDRE,BLITZ,RAIO,МОЛНИЯ
+SK_FEVER,폭주,FRENZY,暴走,狂热,狂熱,FRENESÍ,FRÉNÉSIE,RAUSCH,FRENESI,КУРАЖ
+SK_EMP,전자기파,EMP,電磁波,电磁波,電磁波,PULSO,IMPULSION,EMP,PULSO,ИМПУЛЬС
+SK_SIREN,사이렌,SIREN,サイレン,警报,警報,SIRENA,SIRÈNE,SIRENE,SIRENE,СИРЕНА
+REVIVE,비상발전기!,Backup generator!,非常用発電機！,备用发电机！,備用發電機！,¡Generador!,Générateur !,Notstrom!,Gerador!,Генератор!
+HINT_GEN,번개 표시 건물은 비상발전기가 있다. 두 번 꺼야 한다,Buildings with a bolt have a generator. Black them out twice,稲妻マークの建物は発電機つき。二度消そう,带闪电标记的大楼有发电机，要熄灭两次,帶閃電標記的大樓有發電機，要熄滅兩次,Los edificios con rayo tienen generador. Apágalos dos veces,Les immeubles marqués d’un éclair ont un générateur. Éteignez-les deux fois,Häuser mit Blitz haben Notstrom. Schalte sie zweimal aus,Prédios com raio têm gerador. Apague duas vezes,В домах с молнией есть генератор. Гасите их дважды
+W_RAIN,비 오는 밤. 벼락이 저절로 떨어진다,Rainy night. Lightning strikes on its own,雨の夜。雷がひとりでに落ちる,雨夜。闪电会自己落下,雨夜。閃電會自己落下,Noche de lluvia. Los rayos caen solos,Nuit de pluie. La foudre tombe toute seule,Regennacht. Blitze schlagen von selbst ein,Noite de chuva. Raios caem sozinhos,Дождливая ночь. Молнии бьют сами
+W_MATCH,"결승전 밤. 전력이 두 배, 대신 불도 빨리 켜진다","Cup final night. Double power, but lights return faster",決勝戦の夜。電力は二倍、明かりも早く戻る,决赛之夜。电力翻倍，但灯也亮得更快,決賽之夜。電力翻倍，但燈也亮得更快,"Noche de final. Doble energía, pero las luces vuelven antes","Soir de finale. Énergie doublée, mais les lumières reviennent plus vite","Finalabend. Doppelter Strom, aber Lichter gehen schneller an","Noite de final. Energia em dobro, mas as luzes voltam mais rápido","Ночь финала. Энергии вдвое больше, но свет включают быстрее"
+W_HEAT,열대야. 황금 창문이 쏟아진다,Tropical night. Golden windows everywhere,熱帯夜。黄金の窓だらけ,闷热之夜。到处是黄金窗户,悶熱之夜。到處是黃金窗戶,Noche tropical. Ventanas doradas por todas partes,Nuit tropicale. Des fenêtres dorées partout,Tropennacht. Überall goldene Fenster,Noite tropical. Janelas douradas por toda parte,Душная ночь. Золотые окна повсюду
+W_METEOR,별똥별 밤. 별을 두 배로 얻는다,Meteor night. Earn double stars,流れ星の夜。星が二倍,流星之夜。星星翻倍,流星之夜。星星翻倍,Noche de meteoros. El doble de estrellas,Nuit d’étoiles filantes. Étoiles doublées,Sternschnuppennacht. Doppelte Sterne,Noite de meteoros. Estrelas em dobro,Ночь метеоров. Звёзд вдвое больше
+W_ALERT,전력난 밤. 과부하가 두 배로 빨리 찬다,Strained grid. Overload fills twice as fast,電力ひっ迫の夜。過負荷が二倍早くたまる,电力紧张之夜。过载充能翻倍,電力吃緊之夜。過載充能翻倍,Red al límite. La sobrecarga se llena el doble de rápido,Réseau tendu. La surcharge se remplit deux fois plus vite,Netz am Limit. Überlast lädt doppelt so schnell,Rede no limite. A sobrecarga enche duas vezes mais rápido,Сеть на пределе. Перегрузка копится вдвое быстрее
+DAWN,새벽이 왔다,Dawn has come,夜が明けた,天亮了,天亮了,Ha amanecido,L’aube est là,Der Morgen ist da,Amanheceu,Наступил рассвет
+DAWN_CLEAR,"{0}, 소등 완료",{0}: lights out,{0}、消灯完了,{0}，熄灯完成,{0}，熄燈完成,{0}: a oscuras,{0} : tout est éteint,{0}: alles dunkel,{0}: tudo apagado,{0}: темно
+DAWN_SUB,전력은 사라지고 별은 남는다. 별로 산 힘은 영원하다.,"Power fades, stars stay. What you buy with stars is forever.",電力は消え、星は残る。星で得た力は永遠だ。,电力会消失，星星会留下。用星星换来的力量永远有效。,電力會消失，星星會留下。用星星換來的力量永遠有效。,"La energía se va, las estrellas se quedan. Lo que compres con ellas es para siempre.","L’énergie disparaît, les étoiles restent. Ce qu’elles achètent est éternel.","Strom vergeht, Sterne bleiben. Was du mit ihnen kaufst, hält ewig.","A energia some, as estrelas ficam. O que você compra com elas é para sempre.","Энергия исчезает, звёзды остаются. Купленное за звёзды — навсегда."
+DAWN_LEFT,그런데 창문 하나가 아직 켜져 있다.,But one window is still lit.,だが、窓が一つまだ灯っている。,可是，还有一扇窗亮着。,可是，還有一扇窗亮著。,Pero una ventana sigue encendida.,Mais une fenêtre est encore allumée.,Doch ein Fenster leuchtet noch.,Mas uma janela continua acesa.,Но одно окно всё ещё горит.
+R_OFF,끈 불,Lights out,消した明かり,熄灭的灯,熄滅的燈,Luces apagadas,Lumières éteintes,Gelöschte Lichter,Luzes apagadas,Погашено огней
+R_TRIPS,정전시킨 건물,Buildings blacked out,停電させた建物,停电的大楼,停電的大樓,Edificios a oscuras,Immeubles éteints,Verdunkelte Häuser,Prédios apagados,Домов без света
+R_COMBO,최고 콤보,Best combo,最高コンボ,最高连击,最高連擊,Mejor combo,Meilleur combo,Bester Kombo,Melhor combo,Лучшее комбо
+R_NIGHTS,근무한 밤,Nights worked,働いた夜,值班夜数,值班夜數,Noches trabajadas,Nuits travaillées,Nachtschichten,Noites trabalhadas,Ночей на смене
+R_STARS,얻은 별,Stars earned,手に入れた星,获得的星星,獲得的星星,Estrellas ganadas,Étoiles gagnées,Verdiente Sterne,Estrelas ganhas,Получено звёзд
+JOURNAL,업무 일지 · 별 +{0}%,Work log · stars +{0}%,業務日誌 · 星 +{0}%,工作日志 · 星星 +{0}%,工作日誌 · 星星 +{0}%,Diario · estrellas +{0}%,Journal · étoiles +{0} %,Dienstbuch · Sterne +{0} %,Diário · estrelas +{0}%,Журнал · звёзды +{0}%
+STAR_NEXT,{0} → {1},{0} → {1},{0} → {1},{0} → {1},{0} → {1},{0} → {1},{0} → {1},{0} → {1},{0} → {1},{0} → {1}
+STAR_PICK,별을 눌러 밝히기,Press a star to light it,星を押して灯す,点击星星点亮,點擊星星點亮,Pulsa una estrella para encenderla,Appuyez sur une étoile pour l’allumer,"Drücke einen Stern, um ihn zu entzünden",Pressione uma estrela para acendê-la,"Нажмите на звезду, чтобы зажечь её"
+NEXT_AREA,다음 동네: {0},Go to {0},{0}へ行く,前往{0},前往{0},Ir a {0},Aller : {0},Weiter: {0},Ir para {0},Дальше: {0}
+MUSIC,음악 크기,Music,音楽,音乐,音樂,Música,Musique,Musik,Música,Музыка
+SECONDS,{0}초,{0}s,{0}秒,{0}秒,{0}秒,{0} s,{0} s,{0} s,{0} s,{0} с
+NUM_UNITS,"만,억,조,경","K,M,B,T","万,億,兆,京","万,亿,兆,京","萬,億,兆,京","K,M,B,T","K,M,B,T","K,M,B,T","K,M,B,T","K,M,B,T"
+S1,시장 골목,Market Alley,市場横丁,市场小巷,市場小巷,Callejón del Mercado,Ruelle du Marché,Marktgasse,Beco do Mercado,Рыночный переулок
+S2,학교 앞,School Street,学校前,学校门口,學校門口,Calle de la Escuela,Rue de l’École,Schulstraße,Rua da Escola,Школьная улица
+S3,하숙촌,Student Quarter,下宿街,学生街,學生街,Barrio Estudiantil,Quartier étudiant,Studentenviertel,Bairro dos Estudantes,Студенческий квартал
+S4,기차역 앞,Station Square,駅前,火车站前,火車站前,Plaza de la Estación,Place de la Gare,Bahnhofsplatz,Praça da Estação,Вокзальная площадь
+S5,새 아파트 단지,New Towers,新築団地,新建小区,新建社區,Torres Nuevas,Nouvelles Tours,Neubausiedlung,Torres Novas,Новостройки
+S6,공장 지대,Factory Row,工場地帯,工厂区,工廠區,Zona de Fábricas,Quartier des Usines,Fabrikviertel,Zona Industrial,Заводской район
+S7,병원 사거리,Hospital Crossing,病院交差点,医院路口,醫院路口,Cruce del Hospital,Carrefour de l’Hôpital,Klinikkreuzung,Cruzamento do Hospital,Больничный перекрёсток
+S8,먹자골목,Food Street,飲み屋街,美食街,美食街,Calle de los Bares,Rue des Restos,Kneipenmeile,Rua dos Bares,Улица закусочных
+S9,전망대 언덕,Tower Hill,展望台の丘,观景塔山,觀景塔山,Colina de la Torre,Colline de la Tour,Turmhügel,Colina da Torre,Башенный холм
+S10,도심 한복판,City Center,都心のど真ん中,市中心,市中心,Centro de la Ciudad,Cœur de la Ville,Stadtmitte,Centro da Cidade,Самый центр
+S_ENDLESS,끝없는 밤 {0},Endless Night {0},終わらない夜 {0},无尽之夜 {0},無盡之夜 {0},Noche sin fin {0},Nuit sans fin {0},Endlose Nacht {0},Noite sem fim {0},Бесконечная ночь {0}
+ST_HAND,손 힘,Hand power,手の力,手的力量,手的力量,Fuerza de mano,Force de main,Handkraft,Força da mão,Сила руки
+ST_BRUSH,손길 넓이,Sweep size,手の広さ,划动范围,劃動範圍,Tamaño del barrido,Largeur du geste,Wischbreite,Largura da varrida,Ширина взмаха
+ST_TIME,밤 길이,Night length,夜の長さ,夜晚长度,夜晚長度,Duración de la noche,Durée de la nuit,Nachtlänge,Duração da noite,Длина ночи
+ST_START,시작 전력,Starting power,開始電力,初始电力,初始電力,Energía inicial,Énergie de départ,Startstrom,Energia inicial,Начальная энергия
+ST_PAY,전력 수입,Power income,電力収入,电力收入,電力收入,Ingresos de energía,Gain d’énergie,Stromertrag,Ganho de energia,Приток энергии
+ST_CHEAP,강화 할인,Upgrade discount,強化割引,强化折扣,強化折扣,Mejoras más baratas,Améliorations soldées,Upgrade-Rabatt,Desconto em melhorias,Скидка на улучшения
+ST_METER,과부하 충전,Overload charge,過負荷チャージ,过载充能,過載充能,Carga de sobrecarga,Charge de surcharge,Überlast-Ladung,Carga da sobrecarga,Заряд перегрузки
+ST_REACH,과부하 범위,Overload range,過負荷の範囲,过载范围,過載範圍,Alcance de sobrecarga,Portée de surcharge,Überlastradius,Alcance da sobrecarga,Радиус перегрузки
+ST_SHOCK,과부하 위력,Overload force,過負荷の威力,过载威力,過載威力,Fuerza de sobrecarga,Force de surcharge,Überlastkraft,Força da sobrecarga,Мощь перегрузки
+ST_CHAIN,연쇄 정전,Chain blackout,連鎖停電,连锁停电,連鎖停電,Apagón en cadena,Panne en chaîne,Kettenausfall,Apagão em cadeia,Цепная темнота
+ST_DRONE,순찰 드론,Patrol drones,巡回ドローン,巡逻无人机,巡邏無人機,Drones patrulla,Drones de patrouille,Patrouillendrohnen,Drones de patrulha,Дроны-патрули
+ST_DRONEHAND,드론 힘,Drone power,ドローンの力,无人机力量,無人機力量,Fuerza de drones,Force des drones,Drohnenkraft,Força dos drones,Сила дронов
+ST_DRONESPEED,드론 속도,Drone speed,ドローンの速さ,无人机速度,無人機速度,Velocidad de drones,Vitesse des drones,Drohnentempo,Velocidade dos drones,Скорость дронов
+ST_GOLD,황금 창문,Golden windows,黄金の窓,黄金窗户,黃金窗戶,Ventanas doradas,Fenêtres dorées,Goldene Fenster,Janelas douradas,Золотые окна
+ST_COMBO,최대 콤보 배율,Combo cap,コンボ倍率上限,连击倍率上限,連擊倍率上限,Tope de combo,Plafond de combo,Kombo-Limit,Limite do combo,Предел комбо
+ST_LIGHTNING,필살기: 벼락,Skill: lightning,必殺技：落雷,绝技：落雷,絕技：落雷,Poder: rayo,Pouvoir : foudre,Kraft: Blitz,Poder: raio,Приём: молния
+ST_FEVER,필살기: 폭주,Skill: frenzy,必殺技：暴走,绝技：狂热,絕技：狂熱,Poder: frenesí,Pouvoir : frénésie,Kraft: Rausch,Poder: frenesi,Приём: кураж
+ST_EMP,필살기: 전자기파,Skill: EMP,必殺技：電磁波,绝技：电磁波,絕技：電磁波,Poder: pulso,Pouvoir : impulsion,Kraft: EMP,Poder: pulso,Приём: импульс
+ST_SIREN,필살기: 사이렌,Skill: siren,必殺技：サイレン,绝技：警报,絕技：警報,Poder: sirena,Pouvoir : sirène,Kraft: Sirene,Poder: sirene,Приём: сирена
+ST_COOLDOWN,필살기 대기 시간,Skill cooldown,必殺技の待ち時間,绝技冷却,絕技冷卻,Espera de poderes,Recharge des pouvoirs,Kräfte-Abklingzeit,Recarga dos poderes,Перезарядка приёмов
+ST_HARVEST,별 수확,Star harvest,星の収穫,星星收获,星星收穫,Cosecha de estrellas,Récolte d’étoiles,Sternenernte,Colheita de estrelas,Урожай звёзд
+ST_OVERTIME,정전마다 시간 추가,Time per blackout,停電ごとに延長,每次停电加时,每次停電加時,Tiempo por apagón,Temps par panne,Zeit pro Ausfall,Tempo por apagão,Время за темноту
+ST_FUSE,예민한 차단기,Touchy breakers,敏感なブレーカー,灵敏的断路器,靈敏的斷路器,Fusibles sensibles,Disjoncteurs sensibles,Flinke Sicherungen,Disjuntores sensíveis,Чуткие пробки
+ST_DARK,다시 켜지는 속도,Relight speed,再点灯の速さ,重新亮灯速度,重新亮燈速度,Reencendido,Rallumage,Wiedereinschalten,Reacendimento,Повторное включение
+ST_ECHO,과부하 메아리,Overload echo,過負荷のこだま,过载回响,過載迴響,Eco de sobrecarga,Écho de surcharge,Überlast-Echo,Eco da sobrecarga,Эхо перегрузки
+INTRO,"동네 열 곳을 모두 끄면,
+끝까지 꺼지지 않는 창문의 주인을 알게 된다.",Black out all ten districts and learn whose window never goes dark.,十の街をすべて消せば、最後まで消えない窓の主がわかる。,让十个街区全部熄灯，你就会知道那扇永不熄灭的窗属于谁。,讓十個街區全部熄燈，你就會知道那扇永不熄滅的窗屬於誰。,Apaga los diez barrios y sabrás de quién es la ventana que nunca se apaga.,Éteignez les dix quartiers et découvrez à qui est la fenêtre qui ne s’éteint jamais.,"Verdunkle alle zehn Viertel und erfahre, wem das Fenster gehört, das nie ausgeht.",Apague os dez bairros e descubra de quem é a janela que nunca se apaga.,"Погасите все десять районов и узнайте, чьё окно никогда не гаснет."
+CONTINUE,{0}번째 밤 근무하기,Start night {0},{0}日目の夜勤へ,开始第{0}夜,開始第{0}夜,Empezar la noche {0},Commencer la nuit {0},Nacht {0} beginnen,Começar a noite {0},Начать ночь {0}
+RESTART,기록 지우고 새로 하기,Erase and start over,記録を消して最初から,清除记录重新开始,清除記錄重新開始,Borrar y empezar de cero,Effacer et recommencer,Löschen und neu beginnen,Apagar tudo e recomeçar,Стереть и начать заново
+REMAIN,대정전까지 남은 불,lights until total blackout,大停電まであと,距离大停电还剩,距離大停電還剩,luces para el gran apagón,lumières avant le noir total,Lichter bis zum Blackout,luzes até o grande apagão,огней до полной темноты
+POWER,오늘 밤 전력,Tonight's power,今夜の電力,今晚的电力,今晚的電力,Energía de hoy,Énergie du soir,Strom heute,Energia da noite,Энергия ночи
+UP_BRUSH,손길 넓이,Sweep size,手の広さ,划动范围,劃動範圍,Tamaño del barrido,Largeur du geste,Wischbreite,Largura da varrida,Ширина взмаха
+UP_REACH,과부하 범위,Overload range,過負荷の範囲,过载范围,過載範圍,Alcance de sobrecarga,Portée de surcharge,Überlastradius,Alcance da sobrecarga,Радиус перегрузки
+UP_DRONE,순찰 드론,Patrol drone,巡回ドローン,巡逻无人机,巡邏無人機,Dron patrulla,Drone de patrouille,Patrouillendrohne,Drone de patrulha,Дрон-патруль
+NEXT,다시 밤으로,Back into the night,もう一度、夜へ,再次入夜,再次入夜,Volver a la noche,Retourner dans la nuit,Zurück in die Nacht,Voltar para a noite,Снова в ночь

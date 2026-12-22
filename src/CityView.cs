@@ -37,7 +37,7 @@ public partial class CityView : Node3D
     }
 
     private readonly Game _g;
-    private readonly Batch _boxes, _tanks, _windows, _people, _drones;
+    private readonly Batch _boxes, _tanks, _windows, _people, _drones, _badges;
     private float _lit = 1;
 
     public CityView(Game g)
@@ -81,6 +81,7 @@ public partial class CityView : Node3D
 
         _people = Make(quad, "person", g.Crowd.Max);
         _drones = Make(quad, "drone", Balance.MaxDrones);
+        _badges = Make(quad, "badge", c.Buildings.Count); _badges.Node.SortingOffset = 990;
         _drones.Node.SortingOffset = 1000;
     }
 
@@ -91,8 +92,12 @@ public partial class CityView : Node3D
         return b;
     }
 
+    /// 새벽 화면이 도시를 다 가릴 때는 그리지 않는다.
+    public bool Hidden { get => !Visible; set => Visible = !value; }
+
     public void Sync()
     {
+        if (!Visible) return;
         var c = _g.City;
         if (_g.WallsDirty)
         {
@@ -109,6 +114,8 @@ public partial class CityView : Node3D
         {
             for (int i = 0; i < c.Windows.Length; i++)
             {
+                var w = c.Windows[i];
+                _windows.Set(i, 1, (w.Nz == 1 ? 0 : w.Nz == -1 ? 1 : w.Nx == 1 ? 2 : 3) + (w.Door ? 4 : 0) + (!w.Door && i != c.Home && _g.Mode == Mode.Play && _g.IsGold(i) ? 8 : 0), w.W, w.H);
                 _windows.Set(i, 2, c.Windows[i].Seed, _g.WindowT[i * 2], _g.WindowT[i * 2 + 1]);
                 _windows.Set(i, 3, _g.WallT[i * 2], _g.WallT[i * 2 + 1]);
             }
@@ -117,6 +124,14 @@ public partial class CityView : Node3D
         var p = _g.Crowd;
         for (int i = 0; i < p.Count; i++) { _people.Set(i, 0, p.X[i], p.Z[i], p.Hop[i]); _people.Set(i, 1, p.Phase[i], p.Seed[i], p.Size[i]); }
         _people.Upload(p.Count);
+        int m = 0;
+        if (_g.Mode == Mode.Play)
+            foreach (var b in c.Buildings)
+            {
+                if (!b.Generator && b.ReviveAt <= 0) continue;
+                _badges.Set(m, 0, b.X, b.Top + 4.5f, b.Z); _badges.Set(m++, 1, b.ReviveAt > 0 ? 1 : 0, 1.5f);
+            }
+        _badges.Upload(m);
         int n = _g.Mode == Mode.Play ? _g.Drones.Count : 0;
         for (int i = 0; i < n; i++) { var d = _g.Drones[i]; _drones.Set(i, 0, d.X, d.Y + Mathf.Sin(_g.Now * 4 + i) * .3f, d.Z); }
         _drones.Upload(n);

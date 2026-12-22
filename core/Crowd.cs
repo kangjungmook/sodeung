@@ -3,18 +3,19 @@ namespace Sodeung.Core;
 /// 수만 명의 군중. 이전 프레임 위치만 읽어 속도를 병렬로 구한 뒤 이동시킨다.
 public sealed class Crowd
 {
-    public const int Grid = City.Half * 2;
-    private const int Cells = Grid * Grid, NearLimit = 14;
+    public readonly int Half, Grid;
+    private readonly int Cells;
+    private const int NearLimit = 14;
     private const float Spacing = 1.05f;
 
     public readonly int Max;
     public int Count { get; private set; }
     public readonly float[] X, Z, Hop, Phase, Seed, Size;
     private readonly float[] _vx, _vz, _hv, _ax, _az;
-    private readonly int[] _start = new int[Cells + 1], _order, _cell;
-    private readonly bool[] _free = new bool[Cells];
-    private readonly int[] _dist = new int[Cells], _queue = new int[Cells];
-    private readonly float[] _fx = new float[Cells], _fz = new float[Cells];
+    private readonly int[] _start, _order, _cell;
+    private readonly bool[] _free;
+    private readonly int[] _dist, _queue;
+    private readonly float[] _fx, _fz;
     private readonly Rng _r;
     private readonly City _city;
     private float _time;
@@ -24,7 +25,8 @@ public sealed class Crowd
 
     public Crowd(City city, int max, int seed = 5)
     {
-        _city = city; Max = max; _r = new Rng(seed);
+        _city = city; Max = max; _r = new Rng(seed); Half = city.Half; Grid = Half * 2; Cells = Grid * Grid;
+        _start = new int[Cells + 1]; _free = new bool[Cells]; _dist = new int[Cells]; _queue = new int[Cells]; _fx = new float[Cells]; _fz = new float[Cells];
         X = new float[max]; Z = new float[max]; Hop = new float[max]; Phase = new float[max]; Seed = new float[max]; Size = new float[max];
         _vx = new float[max]; _vz = new float[max]; _hv = new float[max]; _ax = new float[max]; _az = new float[max];
         _order = new int[max]; _cell = new int[max];
@@ -35,8 +37,8 @@ public sealed class Crowd
                 for (int z = (int)MathF.Floor(b.Z - b.D / 2 - .35f); z < b.Z + b.D / 2 + .35f; z++) _free[Cell(x, z)] = false;
     }
 
-    private static int Cell(float x, float z) =>
-        Math.Clamp((int)MathF.Floor(x) + City.Half, 0, Grid - 1) + Math.Clamp((int)MathF.Floor(z) + City.Half, 0, Grid - 1) * Grid;
+    private int Cell(float x, float z) =>
+        Math.Clamp((int)MathF.Floor(x) + Half, 0, Grid - 1) + Math.Clamp((int)MathF.Floor(z) + Half, 0, Grid - 1) * Grid;
 
     public bool IsFree(float x, float z) => _free[Cell(x, z)];
     public void Clear() => Count = 0;
@@ -45,7 +47,7 @@ public sealed class Crowd
     {
         for (int i = 0; i < n * 9 && Count < n; i++)
         {
-            float x = _r.Range(-95, 95), z = _r.Range(-95, 95);
+            float x = _r.Range(10 - Half, Half - 10), z = _r.Range(10 - Half, Half - 10);
             if (IsFree(x, z)) Spawn(x, z, false);
         }
     }
@@ -179,7 +181,7 @@ public sealed class Crowd
             float sx = x - StirX, sz = z - StirZ;
             if (sx * sx + sz * sz < StirRadius * StirRadius && _r.Next() < .1f) _hv[i] = 6 + _r.Next() * 7;
         }
-        const float edge = City.Half - 1;
+        float edge = Half - 1;
         float nx = Math.Clamp(x + vx * dt, -edge, edge), nz = Math.Clamp(z + vz * dt, -edge, edge);
         if (!_free[_cell[i]]) { X[i] = nx; Z[i] = nz + dt * 6; }
         else

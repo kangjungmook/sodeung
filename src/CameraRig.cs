@@ -13,8 +13,11 @@ public partial class CameraRig : Camera3D
 
     public CameraRig() { Projection = ProjectionType.Orthogonal; Near = 1; Far = 900; Current = true; }
 
+    /// 커서가 가리키는 쪽으로 도시가 따라 움직인다. -1..1
+    public Vector2 Lean;
+    private Vector2 _pan;
     public void Turn(int dir) => _yawTo += dir * Quarter;
-    public void Zoom(float f) => _zoom = Mathf.Clamp(_zoom * f, .4f, 1.3f);
+    public void Zoom(float f) => _zoom = Mathf.Clamp(_zoom * f, .35f, 1.35f);
     public void Shake(float s) => _shake = Mathf.Min(1, _shake + s);
 
     public void Step(Game g, float dt)
@@ -28,8 +31,15 @@ public partial class CameraRig : Camera3D
             to = new Vector3(c.HomeX + 2, 0, c.HomeZ + 17); span = 33 * wide;
             _yawTo = Base + Mathf.Round((_yaw - Base) / Mathf.Tau) * Mathf.Tau;
         }
-        else if (g.Mode == Mode.Title) { to = new Vector3(-20, 8, 6); span = 40 * wide; }
-        else { to = new Vector3(0, 3, 0) + new Vector3(Mathf.Cos(_yaw), 0, -Mathf.Sin(_yaw)) * (7 * _zoom * aspect / 1.78f); span = 63 * wide * _zoom; }
+        else if (g.Mode == Mode.Title) { to = new Vector3(-22 + 10 * Mathf.Sin(_t * .05f), 8, 0); span = 46 * wide; }
+        else
+        {
+            float grow = Mathf.Pow(c.Half / 106f, .3f), view = 63 * wide * _zoom * grow;
+            // 도시 가장자리까지 볼 수 있을 만큼만 민다
+            var room = new Vector2(Mathf.Max(0, c.Half * 1.3f - view * aspect + 40), Mathf.Max(0, c.Half * 1.3f - view / Mathf.Sin(Pitch) + 20)); _pan = _pan.Lerp(Lean * room, 1 - Mathf.Exp(-1.6f * dt));
+            Vector3 right = new(Mathf.Cos(_yaw), 0, -Mathf.Sin(_yaw)), near = new(Mathf.Sin(_yaw), 0, Mathf.Cos(_yaw));
+            to = new Vector3(0, 3, 0) + right * (7 * _zoom * grow * aspect / 1.78f + _pan.X) + near * _pan.Y; span = 63 * wide * _zoom * grow;
+        }
         float k = _first ? 1 : 1 - Mathf.Exp(-(end ? 1.5f : 4.5f) * dt); _first = false;
         _look = _look.Lerp(to, k); _span = Mathf.Lerp(_span, span, k); _yaw = Mathf.Lerp(_yaw, _yawTo, 1 - Mathf.Exp(-7 * dt));
         _shake = Mathf.Max(0, _shake - dt * 1.6f);
