@@ -163,7 +163,7 @@ function loop(now) {
   if (++frames > 60 && raw < .2) { slow = slow * .96 + (raw > .024 ? .04 : 0); if (slow > .6 && ratio > 1) { ratio = Math.max(1, ratio - .35); slow = 0; frames = 0; V.resize(ratio); } }
 }
 async function main() {
-  document.documentElement.lang = lang.replace('_', '-'); const bar = $('load').querySelector('s'); if (!V.ok) { $('load').innerHTML = 'WebGL 2'; return; }
+  document.documentElement.lang = lang.replace('_', '-'); const bar = $('load').querySelector('s'); if (!V.ok) { $('load').innerHTML = `<p style="max-width:280px;text-align:center">${lang === 'ko' ? '이 브라우저는 그래픽을 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.' : 'This browser cannot show the game. Please open it in Chrome or Safari.'}</p>`; return; }
   const rt = await dotnet.withModuleConfig({ onDownloadResourceProgress: (a, b) => bar.style.width = a / b * 90 + '%' }).create(); rt.setModuleImports('view', { batch: V.batch }); G = (await rt.getAssemblyExports('Sodeung.Web.dll')).Bridge; V.build(); V.cam.calm = calm; S.mute(muted);
   await Promise.race([document.fonts.load('40px Big', '소등').then(() => document.fonts.load('16px Text', '밤')), new Promise(r => setTimeout(r, 2500))]);
   open(store.get('save'), false); stars = JSON.parse(G.Stars()); addEventListener('resize', size); size(); tickFrame(.016); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 450); prev = performance.now(); requestAnimationFrame(loop);
