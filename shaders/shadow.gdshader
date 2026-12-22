@@ -4,7 +4,10 @@ render_mode unshaded, skip_vertex_transform, cull_disabled, shadows_disabled, am
 varying vec2 p;
 void vertex() {
 	vec3 w = MODEL_MATRIX[0].xyz + VERTEX * MODEL_MATRIX[1].xyz;
-	p = w.xz + vec2(.46, -.20) * w.y;
+	p = w.xz + vec2(-.42, .16) * w.y;
 	VERTEX = (VIEW_MATRIX * vec4(p.x, .36, p.y, 1.)).xyz;
 }
-void fragment() { ALBEDO = flat_color(mix(PAPER * vec3(.875, .878, .89), INK * .8, night(p))); }
+void fragment() {
+	vec2 f = FRAGCOORD.xy;
+	ALBEDO = print(mix(mix(PAPER, INK, tone(f, .20) * .75), INK * .8, night(p, f)));
+}

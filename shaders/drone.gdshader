@@ -7,9 +7,9 @@ void vertex() {
 	VERTEX = (VIEW_MATRIX * vec4(MODEL_MATRIX[0].xyz + g_right * q.x + vec3(0., q.y * g_up, 0.), 1.)).xyz;
 }
 void fragment() {
-	float b = max(abs(q.x) - .55, abs(q.y) - .38) - .12;
-	float r = min(length(vec2((abs(q.x) - 1.25) * (.65 + .35 * sin(g_now * 60.)), (q.y - .45) * 3.)) - .55, max(abs(q.x) - 1.25, abs(q.y - .15) - .07));
+	float b = length(vec2(q.x * .8, q.y + .05)) - .55;
+	float r = min(length(vec2((abs(q.x) - 1.2) * (.65 + .35 * sin(g_now * 60.)), (q.y - .5) * 3.2)) - .6, max(abs(q.x) - 1.2, abs(q.y - .2) - .08));
 	float d = min(b, r);
 	if (d > .14) discard;
-	ALBEDO = flat_color(length(q - vec2(0., -.02)) < .2 ? LAMP : d < 0. ? INK : PAPER);
+	ALBEDO = print(length(q - vec2(0., -.08)) < .26 ? LAMP : d < 0. ? INK : PAPER);
 }

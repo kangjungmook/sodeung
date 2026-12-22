@@ -19,13 +19,13 @@ public static class Settings
     public static void Load()
     {
         var c = new ConfigFile();
-        Locale = OS.GetLocaleLanguage() == "ko" ? "ko" : "en";
+        Locale = Fonts.Guess();
         if (c.Load(ConfigPath) == Error.Ok)
         {
             Volume = Mathf.Clamp((float)c.GetValue("audio", "volume", Volume), 0, 1);
             Fullscreen = (bool)c.GetValue("video", "fullscreen", false);
             Calm = (bool)c.GetValue("video", "calm", false);
-            Locale = (string)c.GetValue("game", "locale", Locale);
+            string saved = (string)c.GetValue("game", "locale", Locale); if (Fonts.Locales.Contains(saved)) Locale = saved;
         }
         Apply();
     }
@@ -44,7 +44,7 @@ public static class Settings
         int bus = AudioServer.GetBusIndex("Master");
         AudioServer.SetBusMute(bus, Volume <= 0);
         AudioServer.SetBusVolumeDb(bus, Mathf.LinearToDb(Mathf.Max(.0001f, Volume * Volume)));
-        TranslationServer.SetLocale(Locale);
+        Fonts.Use(Locale); TranslationServer.SetLocale(Locale);
         if (DisplayServer.GetName() == "headless") return;
         var want = Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed;
         var mode = DisplayServer.WindowGetMode();

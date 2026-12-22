@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bvecjg3ce5ux8"
-path="res://.godot/imported/IBMPlexSansKR-Medium.ttf-e55d1a1be167445aaea86063d2a99d77.fontdata"
+uid="uid://wehp3aop7r1k"
+path="res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata"
 
 [deps]
 
-source_file="res://fonts/IBMPlexSansKR-Medium.ttf"
-dest_files=["res://.godot/imported/IBMPlexSansKR-Medium.ttf-e55d1a1be167445aaea86063d2a99d77.fontdata"]
+source_file="res://fonts/NotoSansSC-Bold.ttf"
+dest_files=["res://.godot/imported/NotoSansSC-Bold.ttf-b1c78b0076181d792bec788dc6396b2b.fontdata"]
 
 [params]
 

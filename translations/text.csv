@@ -1,36 +1,44 @@
-keys,ko,en
-TITLE,소등,LIGHTS OUT
+keys,ko,en,ja,zh_CN,zh_TW,es,fr,de,pt_BR,ru
+TITLE,소등,LIGHTS OUT,消灯,熄灯,熄燈,APAGÓN,EXTINCTION,LICHT AUS,APAGÃO,ОТБОЙ
+LANG_NAME,한국어,English,日本語,简体中文,繁體中文,Español,Français,Deutsch,Português (Brasil),Русский
 INTRO,"오늘 밤 끌 불은 {0}개.
 이어서 쓸면 정전이 옆 건물로 번진다.","{0} lights to put out tonight.
-Keep sweeping and the blackout spreads next door."
-START,밤 근무 시작하기,Start the night shift
-CONTINUE,{0}번째 밤 이어서 하기,Continue night {0}
-RESTART,처음부터 다시 하기,Start over from night 1
-QUIT,게임 끝내기,Quit game
-REMAIN,남은 불빛,Lights left
-POWER,모은 전력,Power saved
-UP_BRUSH,넓은 손길,Wide sweep
-UP_REACH,과부하 범위,Overload range
-UP_DRONE,순찰 드론,Patrol drone
-COST,전력 {0},{0} power
-MAXED,모두 출동,All deployed
-SURGE,정전 ×{0},BLACKOUT ×{0}
-HINT_SWEEP,노란 창문을 쓸어 보세요,Sweep across the yellow windows
-HINT_KEEP,멈추지 말고 이어서 쓸면 과부하가 걸린다,Don't stop. Keep sweeping to overload the grid
-HINT_CROWD,사람들이 불 켜진 건물로 몰려간다,The crowd runs for whatever is still lit
-HINT_NIGHT,{0}번째 밤. 사람들이 불을 더 자주 켠다,Night {0}. People switch lights back on faster
-END_HOME,불빛이 하나 남았다. 하필 내 방이다.,One light left. Of all places it's my room.
-END_OFF,내 방 불도 끄기,Turn mine off too
-END_KEEP,그냥 켜 두기,Leave it on
-END_PHONE,"하나둘, 사람들이 손전등을 켠다.","One by one, people switch on their flashlights."
-END_STAY,도시 사람 모두가 그 창문 아래서 밤을 보냈다.,The whole city spent the night under that window.
-NEXT,다음 밤 근무하기,Work the next night
-PAUSED,잠시 멈춤,Paused
-RESUME,이어서 하기,Keep playing
-VOLUME,소리 크기,Volume
-FULLSCREEN,전체 화면으로 보기,Fullscreen
-CALM,화면 움직임 줄이기,Reduce motion
-LANGUAGE,Language: 한국어,언어: English
-SAVE_QUIT,저장하고 끝내기,Save and quit
-TURN,도시 돌려 보기,Turn the city
-PAUSE,잠시 멈추기,Pause
+Keep sweeping and the blackout spreads next door.","今夜消す明かりは{0}個。
+続けてなでると停電が隣の建物に広がる。","今晚要熄灭{0}盏灯。
+连续划过，停电就会蔓延到隔壁。","今晚要熄滅{0}盞燈。
+連續劃過，停電就會蔓延到隔壁。","{0} luces que apagar esta noche.
+Sigue barriendo y el apagón saltará al edificio de al lado.","{0} lumières à éteindre cette nuit.
+Continuez à balayer et la panne gagne l’immeuble voisin.","Heute Nacht gehen {0} Lichter aus.
+Wisch weiter und der Stromausfall springt aufs Nachbarhaus über.","{0} luzes para apagar esta noite.
+Continue varrendo e o apagão passa para o prédio ao lado.","Погасить этой ночью: {0}.
+Ведите без остановки, и темнота перекинется на соседний дом."
+START,밤 근무 시작하기,Start the night shift,夜勤を始める,开始夜班,開始夜班,Empezar el turno de noche,Commencer la nuit,Nachtschicht beginnen,Começar o turno da noite,Начать ночную смену
+CONTINUE,{0}번째 밤 이어서 하기,Continue night {0},{0}日目の夜を続ける,继续第{0}夜,繼續第{0}夜,Seguir en la noche {0},Reprendre la nuit {0},Nacht {0} fortsetzen,Continuar a noite {0},Продолжить ночь {0}
+RESTART,처음부터 다시 하기,Start over from night 1,最初からやり直す,从第一夜重新开始,從第一夜重新開始,Volver a la noche 1,Recommencer à la nuit 1,Bei Nacht 1 neu beginnen,Recomeçar da noite 1,Начать с первой ночи
+QUIT,게임 끝내기,Quit game,ゲームを終了する,退出游戏,離開遊戲,Salir del juego,Quitter le jeu,Spiel beenden,Sair do jogo,Выйти из игры
+REMAIN,남은 불빛,lights left,残りの明かり,剩余灯光,剩餘燈光,luces encendidas,lumières restantes,Lichter an,luzes acesas,огней осталось
+POWER,모은 전력,Power saved,ためた電力,节省的电力,省下的電力,Energía ahorrada,Énergie économisée,Gesparter Strom,Energia poupada,Сбережённая энергия
+UP_BRUSH,넓은 손길,Wide sweep,広い手つき,大范围划动,大範圍劃動,Barrido amplio,Geste large,Breiter Wisch,Varrida larga,Широкий взмах
+UP_REACH,과부하 범위,Overload range,過負荷の範囲,过载范围,過載範圍,Alcance de sobrecarga,Portée de surcharge,Überlastradius,Alcance da sobrecarga,Радиус перегрузки
+UP_DRONE,순찰 드론,Patrol drone,巡回ドローン,巡逻无人机,巡邏無人機,Dron patrulla,Drone de patrouille,Patrouillendrohne,Drone de patrulha,Дрон-патруль
+MAXED,모두 출동,All deployed,全機出動,全部出动,全部出動,Todos desplegados,Tous déployés,Alle im Einsatz,Todos em ação,Все в деле
+SURGE,정전 {0},BLACKOUT {0},停電 {0},停电 {0},停電 {0},APAGÓN {0},PANNE {0},STROMAUSFALL {0},APAGÃO {0},ТЕМНОТА {0}
+HINT_SWEEP,노란 창문을 쓸어 보세요,Sweep across the yellow windows,黄色い窓をなでてみよう,划过黄色的窗户,劃過黃色的窗戶,Pasa el ratón por las ventanas amarillas,Balayez les fenêtres jaunes,Wisch über die gelben Fenster,Passe o mouse pelas janelas amarelas,Проведите мышью по жёлтым окнам
+HINT_KEEP,멈추지 말고 이어서 쓸면 과부하가 걸린다,Don't stop. Keep sweeping to overload the grid,止まらずになで続けると過負荷になる,别停，连续划过就会过载,別停，連續劃過就會過載,No pares: sigue barriendo para sobrecargar la red,Ne vous arrêtez pas : balayez pour surcharger le réseau,"Nicht aufhören: Wisch weiter, bis das Netz überlastet",Não pare: continue varrendo para sobrecarregar a rede,"Не останавливайтесь: ведите дальше, и сеть перегрузится"
+HINT_CROWD,사람들이 불 켜진 건물로 몰려간다,The crowd runs for whatever is still lit,人々が明かりの残る建物へ押し寄せる,人们涌向还亮着灯的大楼,人們湧向還亮著燈的大樓,La gente corre hacia lo que sigue encendido,La foule court vers ce qui reste allumé,"Alle rennen dorthin, wo noch Licht brennt",A multidão corre para onde ainda há luz,"Толпа бежит туда, где ещё горит свет"
+HINT_NIGHT,{0}번째 밤. 사람들이 불을 더 자주 켠다,Night {0}. People switch lights back on faster,{0}日目の夜。人々が明かりをつけ直すのが早くなる,第{0}夜。人们开灯更勤了,第{0}夜。人們開燈更勤了,Noche {0}. La gente vuelve a encender más rápido,Nuit {0}. Les gens rallument plus vite,Nacht {0}. Die Leute schalten schneller wieder ein,Noite {0}. As pessoas reacendem mais rápido,Ночь {0}. Люди включают свет чаще
+END_HOME,불빛이 하나 남았다. 하필 내 방이다.,"One light left. Of all places, it's my room.",明かりが一つ残った。よりによって自分の部屋だ。,只剩一盏灯。偏偏是我的房间。,只剩一盞燈。偏偏是我的房間。,Queda una luz. Justo la de mi cuarto.,Il reste une lumière. Et c’est ma chambre.,Ein Licht ist noch an. Ausgerechnet in meinem Zimmer.,Sobrou uma luz. Logo a do meu quarto.,"Остался один огонёк. И надо же, в моей комнате."
+END_OFF,내 방 불도 끄기,Turn mine off too,自分の部屋も消す,把我的也关掉,把我的也關掉,Apagar también la mía,Éteindre la mienne aussi,Meins auch ausmachen,Apagar a minha também,Погасить и свой
+END_KEEP,그냥 켜 두기,Leave it on,つけたままにする,就让它亮着,就讓它亮著,Dejarla encendida,La laisser allumée,Anlassen,Deixar acesa,Оставить гореть
+END_PHONE,"하나둘, 사람들이 손전등을 켠다.","One by one, people switch on their flashlights.",一人、また一人と、懐中電灯をつけ始める。,人们一个接一个打开了手电筒。,人們一個接一個打開了手電筒。,"Uno a uno, encienden sus linternas.","Un à un, les gens allument leur lampe de poche.",Nach und nach gehen die Taschenlampen an.,"Um a um, as pessoas ligam suas lanternas.",Один за другим люди включают фонарики.
+END_STAY,도시 사람 모두가 그 창문 아래서 밤을 보냈다.,The whole city spent the night under that window.,街じゅうの人が、その窓の下で夜を明かした。,全城的人都在那扇窗下过了一夜。,全城的人都在那扇窗下過了一夜。,Toda la ciudad pasó la noche bajo esa ventana.,Toute la ville a passé la nuit sous cette fenêtre.,Die ganze Stadt verbrachte die Nacht unter diesem Fenster.,A cidade inteira passou a noite sob aquela janela.,Весь город провёл ночь под этим окном.
+NEXT,다음 밤 근무하기,Work the next night,次の夜も働く,继续下一夜,繼續下一夜,Trabajar la noche siguiente,Travailler la nuit suivante,Nächste Nacht arbeiten,Trabalhar na próxima noite,Выйти в следующую ночь
+PAUSED,잠시 멈춤,PAUSED,一時停止,暂停,暫停,EN PAUSA,EN PAUSE,PAUSE,PAUSADO,ПАУЗА
+RESUME,이어서 하기,Keep playing,続ける,继续游戏,繼續遊戲,Seguir jugando,Reprendre la partie,Weiterspielen,Continuar jogando,Играть дальше
+VOLUME,소리 크기,Volume,音量,音量,音量,Volumen,Volume,Lautstärke,Volume,Громкость
+FULLSCREEN,전체 화면,Fullscreen,全画面,全屏,全螢幕,Pantalla completa,Plein écran,Vollbild,Tela cheia,Полный экран
+CALM,화면 움직임 줄이기,Reduce motion,画面の動きを減らす,减少画面晃动,減少畫面晃動,Reducir movimiento,Réduire les mouvements,Weniger Bewegung,Reduzir movimento,Меньше движения
+LANGUAGE,언어,Language,言語,语言,語言,Idioma,Langue,Sprache,Idioma,Язык
+SAVE_QUIT,저장하고 끝내기,Save and quit,保存して終了する,保存并退出,儲存並離開,Guardar y salir,Enregistrer et quitter,Speichern und beenden,Salvar e sair,Сохранить и выйти
+TURN,도시 돌려 보기,Turn the city,街を回す,旋转城市,旋轉城市,Girar la ciudad,Tourner la ville,Stadt drehen,Girar a cidade,Повернуть город
+PAUSE,잠시 멈추기,Pause,一時停止する,暂停游戏,暫停遊戲,Pausar,Mettre en pause,Anhalten,Pausar,Приостановить

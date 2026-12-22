@@ -6,9 +6,9 @@ namespace Sodeung;
 /// 아이소메트릭 카메라. 90도씩 돌고, 마지막 장면에서 내 방으로 다가간다.
 public partial class CameraRig : Camera3D
 {
-    private const float Pitch = .62f, Distance = 320, Quarter = Mathf.Pi / 2;
+    private const float Pitch = .56f, Distance = 320, Quarter = Mathf.Pi / 2, Base = .52f;
     private Vector3 _look = new(0, 4, 0);
-    private float _yaw = Mathf.Pi / 4, _yawTo = Mathf.Pi / 4, _span = 43, _zoom = 1, _shake, _t, _dark, _pool = 90;
+    private float _yaw = Base, _yawTo = Base, _span = 43, _zoom = 1, _shake, _t, _dark, _pool = 90;
     private bool _first = true;
 
     public CameraRig() { Projection = ProjectionType.Orthogonal; Near = 1; Far = 900; Current = true; }
@@ -26,10 +26,10 @@ public partial class CameraRig : Camera3D
         if (end)
         {
             to = new Vector3(c.HomeX + 2, 0, c.HomeZ + 17); span = 33 * wide;
-            _yawTo = Mathf.Pi / 4 + Mathf.Round((_yaw - Mathf.Pi / 4) / Mathf.Tau) * Mathf.Tau;
+            _yawTo = Base + Mathf.Round((_yaw - Base) / Mathf.Tau) * Mathf.Tau;
         }
-        else if (g.Mode == Mode.Title) { to = new Vector3(-14, 4, 10); span = 43 * wide; }
-        else { to = new Vector3(0, 3, 0); span = 63 * wide * _zoom; }
+        else if (g.Mode == Mode.Title) { to = new Vector3(-20, 8, 6); span = 40 * wide; }
+        else { to = new Vector3(0, 3, 0) + new Vector3(Mathf.Cos(_yaw), 0, -Mathf.Sin(_yaw)) * (7 * _zoom * aspect / 1.78f); span = 63 * wide * _zoom; }
         float k = _first ? 1 : 1 - Mathf.Exp(-(end ? 1.5f : 4.5f) * dt); _first = false;
         _look = _look.Lerp(to, k); _span = Mathf.Lerp(_span, span, k); _yaw = Mathf.Lerp(_yaw, _yawTo, 1 - Mathf.Exp(-7 * dt));
         _shake = Mathf.Max(0, _shake - dt * 1.6f);

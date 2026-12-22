@@ -4,6 +4,7 @@ render_mode unshaded, skip_vertex_transform, cull_disabled, shadows_disabled, am
 varying vec2 u;
 varying flat vec2 sz;
 varying flat vec4 k; // 씨앗, 문, 켜짐, 정전된 벽
+varying flat float flash;
 float h1(float x) { return fract(sin(x * 127.1) * 4375.5); }
 void vertex() {
 	float code = MODEL_MATRIX[1].x;
@@ -18,6 +19,7 @@ void vertex() {
 	float dk = ib.y < .5 ? step(0., b) : 1. - step(0., b);
 	k = vec4(MODEL_MATRIX[2].x, door, on, dk);
 	float pop = a > 0. && a < 3. ? exp(-a * 11.) : 0.;
+	flash = it.y < .5 ? pop : 0.;
 	float s = 1. + (it.y < .5 ? .75 : .35) * pop;
 	u = VERTEX.xy + .5;
 	vec3 w = MODEL_MATRIX[0].xyz + (r * VERTEX.x * sz.x + vec3(0., VERTEX.y * sz.y, 0.)) * s + n * (.06 + pop * .5);
@@ -41,5 +43,5 @@ void fragment() {
 		vec3 off = mix(INK, PAPER * .45, k.w * max(line, bar * .6));
 		col = mix(off, lit, k.z);
 	}
-	ALBEDO = flat_color(col);
+	ALBEDO = print(mix(col, LAMP, flash * .8));
 }

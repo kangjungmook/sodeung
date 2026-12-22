@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="소등"
-config/name_localized={"en": "Lights Out"}
+config/name_localized={"en": "Lights Out", "ja": "消灯", "zh_CN": "熄灯", "zh_TW": "熄燈"}
 config/version="0.1.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
@@ -42,8 +42,8 @@ turn_left={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://translations/text.ko.translation", "res://translations/text.en.translation")
-locale/fallback="en"
+locale/translations=PackedStringArray("res://translations/text.ko.translation", "res://translations/text.en.translation", "res://translations/text.ja.translation", "res://translations/text.zh_CN.translation", "res://translations/text.zh_TW.translation", "res://translations/text.es.translation", "res://translations/text.fr.translation", "res://translations/text.de.translation", "res://translations/text.pt_BR.translation", "res://translations/text.ru.translation")
+locale/fallback="ko"
 
 [rendering]
 
@@ -57,6 +57,14 @@ environment/defaults/default_clear_color=Color(0.98, 0.973, 0.957, 1)
 g_now={
 "type": "float",
 "value": 0.0
+}
+g_lit={
+"type": "float",
+"value": 1.0
+}
+g_dot={
+"type": "float",
+"value": 5.0
 }
 g_dark={
 "type": "float",

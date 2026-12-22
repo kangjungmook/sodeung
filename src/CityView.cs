@@ -37,7 +37,8 @@ public partial class CityView : Node3D
     }
 
     private readonly Game _g;
-    private readonly Batch _boxes, _windows, _people, _drones;
+    private readonly Batch _boxes, _tanks, _windows, _people, _drones;
+    private float _lit = 1;
 
     public CityView(Game g)
     {
@@ -62,6 +63,9 @@ public partial class CityView : Node3D
 
         _boxes = Make(cube, "box", c.Boxes.Count);
         for (int i = 0; i < c.Boxes.Count; i++) { var b = c.Boxes[i]; _boxes.Set(i, 0, b.X, b.Y, b.Z); _boxes.Set(i, 1, b.W, b.H, b.D); }
+
+        _tanks = Make(new CylinderMesh { TopRadius = 1, BottomRadius = 1, Height = 1, RadialSegments = 20, Rings = 0 }, "tank", c.Tanks.Count);
+        for (int i = 0; i < c.Tanks.Count; i++) { var t = c.Tanks[i]; _tanks.Set(i, 0, t.X, t.Y + t.Height / 2, t.Z); _tanks.Set(i, 1, t.Radius, t.Height, t.Radius); }
 
         _windows = Make(quad, "window", c.Windows.Length);
         for (int i = 0; i < c.Windows.Length; i++)
@@ -92,8 +96,14 @@ public partial class CityView : Node3D
         var c = _g.City;
         if (_g.WallsDirty)
         {
-            for (int i = 0; i < c.Boxes.Count; i++) { int b = c.Boxes[i].Building; _boxes.Set(i, 2, _g.BoxT[i * 2], _g.BoxT[i * 2 + 1], b < 0 ? 0 : c.Buildings[b].Top); }
-            _boxes.Upload(); _g.WallsDirty = false;
+            for (int i = 0; i < c.Boxes.Count; i++)
+            {
+                var x = c.Boxes[i]; int b = x.Building;
+                _boxes.Set(i, 2, _g.BoxT[i * 2], _g.BoxT[i * 2 + 1], b < 0 ? 0 : c.Buildings[b].Top);
+                _boxes.Set(i, 3, b < 0 ? 0 : c.Buildings[b].Tone, (int)x.Part, x.Seed);
+            }
+            for (int i = 0; i < c.Tanks.Count; i++) { var b = c.Buildings[c.Tanks[i].Building]; int k = b.Boxes[0] * 2; _tanks.Set(i, 2, _g.BoxT[k], _g.BoxT[k + 1], b.Top); }
+            _boxes.Upload(); _tanks.Upload(); _g.WallsDirty = false;
         }
         if (_g.WindowsDirty)
         {
@@ -110,6 +120,9 @@ public partial class CityView : Node3D
         int n = _g.Mode == Mode.Play ? _g.Drones.Count : 0;
         for (int i = 0; i < n; i++) { var d = _g.Drones[i]; _drones.Set(i, 0, d.X, d.Y + Mathf.Sin(_g.Now * 4 + i) * .3f, d.Z); }
         _drones.Upload(n);
+        _lit = Mathf.Lerp(_lit, _g.Lit / (float)c.TotalLit, .03f);
+        RenderingServer.GlobalShaderParameterSet("g_lit", _lit);
+        RenderingServer.GlobalShaderParameterSet("g_dot", Mathf.Max(3.2f, GetViewport().GetVisibleRect().Size.Y * GetViewport().GetScreenTransform().Scale.Y / 230f));
         RenderingServer.GlobalShaderParameterSet("g_now", _g.Now);
         RenderingServer.GlobalShaderParameterSet("g_phone", _g.PhoneTime);
     }

@@ -20,7 +20,11 @@
 | F3 | 프레임 수 보기 |
 | F4 (개발 빌드) | 사람 2만 명 채우기 |
 
+## 언어
+한국어(원문), 영어, 일본어, 중국어 간체·번체, 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어.
+한국어 말고는 AI가 옮긴 초안이라 출시 전에 원어민 검수가 필요하다.
+
 ## 라이선스
-- 글꼴: IBM Plex Sans KR, Black Han Sans (SIL OFL, `fonts/OFL-*.txt`)
+- 글꼴: IBM Plex Sans KR, Black Han Sans, Noto Sans(쓰는 글자만 담음) (SIL OFL, `fonts/OFL-*.txt`)
 - `.claude/skills/`: gamedev-skills/awesome-gamedev-agent-skills (Apache 2.0)
 - 그 밖의 코드와 그림: 모든 권리 보유

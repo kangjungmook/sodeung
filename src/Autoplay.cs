@@ -22,6 +22,13 @@ public partial class Autoplay : Node
     public override async void _Ready()
     {
         var g = _m.Game; await Frames(8); await Shot("1_title");
+        if (OS.GetCmdlineUserArgs().Contains("--languages"))
+        {
+            foreach (var l in Fonts.Locales) { Settings.Locale = l; Fonts.Use(l); TranslationServer.SetLocale(l); _m.Hud.RefreshTitle(); await Frames(3); await Shot("t_" + l); }
+            _m.Hud.OnStart!(); g.Load(new Progress(2, 500, [2, 1, 3])); await Frames(12);
+            foreach (var l in Fonts.Locales) { Settings.Locale = l; Fonts.Use(l); TranslationServer.SetLocale(l); _m.Hud.Hint("HINT_KEEP", 0); _m.Hud.Surge(new Vector2(800, 500), 1234); _m.Hud.Redraw(); await Frames(14); await Shot("p_" + l); }
+            GetTree().Quit(); return;
+        }
         _m.Hud.OnStart!(); await Frames(50); await Shot("2_play");
         var size = GetViewport().GetVisibleRect().Size; bool surged = false, mid = false; int turn = 0;
         for (int round = 0; round < 400 && g.Mode == Mode.Play; round++)
@@ -37,8 +44,8 @@ public partial class Autoplay : Node
             if (++turn % 12 == 0) _m.Rig.Turn(1);
         }
         GD.Print($"night {g.Now:0}s mode {g.Mode} levels {string.Join('/', g.Levels)}");
-        while (g.Mode != Mode.Home || g.ModeTime < 6.5f) await Frames(1); await Shot("5_home");
-        _m.Hud.OnChoose!(true); while (g.ModeTime < 6.5f) await Frames(1); await Shot("6_phones");
+        while (g.Mode != Mode.Home || g.ModeTime < 6.5f) { for (int i = 0; i < 4; i++) g.Step(1 / 30f); await Frames(1); } await Shot("5_home");
+        _m.Hud.OnChoose!(true); while (g.ModeTime < 6.5f) { for (int i = 0; i < 3; i++) g.Step(1 / 30f); await Frames(1); } await Shot("6_phones");
         _m.Hud.OnNext!(); await Frames(60); _m.Hud.OnPause!(); await Frames(3); await Shot("7_pause");
         GetTree().Quit(g.Night == 2 && g.Lit > 0 ? 0 : 1);
     }

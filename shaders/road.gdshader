@@ -7,4 +7,4 @@ void vertex() {
 	p = f.xy + vec2(VERTEX.x, -VERTEX.y) * vec2(f.z, MODEL_MATRIX[1].x);
 	VERTEX = (VIEW_MATRIX * vec4(p.x, .03, p.y, 1.)).xyz;
 }
-void fragment() { ALBEDO = flat_color(mix(vec3(.83, .82, .80), vec3(.20, .21, .24), night(p))); }
+void fragment() { ALBEDO = print(mix(vec3(.80, .79, .77), vec3(.21, .22, .25), night(p, FRAGCOORD.xy))); }
